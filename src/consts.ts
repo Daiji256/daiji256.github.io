@@ -19,6 +19,7 @@ export const FOOTNOTE_BACK_LABEL = 'に戻る';
 export const PAGE_SIZE = 10;
 export const PICKUP_TITLE = 'ピックアップ';
 export const PICKUP_POSTS = [
+  'pokemon-ai-reg-md',
   'lualatex-susume',
   'design-system-colors',
   'rehype-mathml',
