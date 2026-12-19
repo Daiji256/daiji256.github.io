@@ -1,6 +1,6 @@
 ---
 import Umami from './Umami.astro';
-import { SITE_TITLE } from '../consts';
+import { FONT_BASE_URL, SITE_TITLE } from '../consts';
 import '../styles/fonts.scss';
 import '../styles/global.scss';
 import '../styles/adjust-aki.scss';
@@ -10,6 +10,10 @@ interface Props {
   title: string;
   description: string;
   ogType?: 'website' | 'article';
+  noindex?: boolean;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  tags?: string[];
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -17,7 +21,15 @@ const ogImageURL = new URL('/images/og-image.png', Astro.site);
 const twitterImageURL = new URL('/images/twitter-image.png', Astro.site);
 
 const isProd = import.meta.env.PROD;
-const { title, description, ogType = 'website' } = Astro.props;
+const {
+  title,
+  description,
+  ogType = 'website',
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  tags,
+} = Astro.props;
 ---
 
 <meta charset="utf-8" />
@@ -25,10 +37,11 @@ const { title, description, ogType = 'website' } = Astro.props;
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
 <link rel="icon" type="image/png" href="/images/favicon.png" />
 <meta name="generator" content={Astro.generator} />
+{noindex && <meta name="robots" content="noindex" />}
 
 {isProd && <Umami />}
 
-<link rel="canonical" href={canonicalURL} />
+{!noindex && <link rel="canonical" href={canonicalURL} />}
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title="RSS" href="/rss.xml" />
 
@@ -38,28 +51,28 @@ const { title, description, ogType = 'website' } = Astro.props;
   as="font"
   type="font/woff2"
   crossorigin
-  href="https://cdn.jsdelivr.net/gh/daiji256/daiji-blog-fonts@8d67baed3ded80750c538d9e1e4b5c814d55299a/fonts/t-sans/t-sans-r.woff2"
+  href={`${FONT_BASE_URL}/t-sans/t-sans-r.woff2`}
 />
 <link
   rel="preload"
   as="font"
   type="font/woff2"
   crossorigin
-  href="https://cdn.jsdelivr.net/gh/daiji256/daiji-blog-fonts@8d67baed3ded80750c538d9e1e4b5c814d55299a/fonts/t-sans/t-sans-b.woff2"
+  href={`${FONT_BASE_URL}/t-sans/t-sans-b.woff2`}
 />
 <link
   rel="preload"
   as="font"
   type="font/woff2"
   crossorigin
-  href="https://cdn.jsdelivr.net/gh/daiji256/daiji-blog-fonts@8d67baed3ded80750c538d9e1e4b5c814d55299a/fonts/tj-sans/tj-sans-r.woff2"
+  href={`${FONT_BASE_URL}/tj-sans/tj-sans-r.woff2`}
 />
 <link
   rel="preload"
   as="font"
   type="font/woff2"
   crossorigin
-  href="https://cdn.jsdelivr.net/gh/daiji256/daiji-blog-fonts@8d67baed3ded80750c538d9e1e4b5c814d55299a/fonts/tj-sans/tj-sans-b.woff2"
+  href={`${FONT_BASE_URL}/tj-sans/tj-sans-b.woff2`}
 />
 
 <title>{title}</title>
@@ -72,6 +85,17 @@ const { title, description, ogType = 'website' } = Astro.props;
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImageURL} />
 <meta property="og:locale" content="ja_JP" />
+{ogType === 'article' && publishedTime && (
+  <meta
+    property="article:published_time"
+    content={publishedTime.toISOString()}
+  />
+)}
+{ogType === 'article' && modifiedTime && (
+  <meta property="article:modified_time" content={modifiedTime.toISOString()} />
+)}
+{ogType === 'article' &&
+  tags?.map((tag) => <meta property="article:tag" content={tag} />)}
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:site" content="@Daiji256" />
 <meta name="twitter:image" content={twitterImageURL} />

@@ -3,50 +3,59 @@ import BaseLayout from './BaseLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import AdjustText from '../components/AdjustText.astro';
 import { type Tag } from '../models/tag';
+import { stripBackticks } from '../utils/adjustText';
 import {
   TAG_PREFIX,
   PUBLISHED_DATE_LABEL,
   UPDATED_DATE_LABEL,
 } from '../consts';
 
-type Props = {
+interface Props {
   title: string;
   description: string;
   publishedDate: Date;
   updatedDate?: Date;
   tags?: Tag[];
-};
+}
 
 const { title, description, publishedDate, updatedDate, tags } = Astro.props;
+const plainTags = tags?.map((tag) => stripBackticks(tag.name));
 ---
 
-<BaseLayout title={title} description={description} ogType="article">
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedTime={publishedDate}
+  modifiedTime={updatedDate}
+  tags={plainTags}
+>
   <article>
     <h1>
       <AdjustText text={title} />
     </h1>
     <div class="date">
-      <div>
+      <div class="date-item">
         <AdjustText text={PUBLISHED_DATE_LABEL} />
-        <span class="space"></span>
         <FormattedDate date={publishedDate} />
       </div>
       {updatedDate && (
-        <div class="updated">
+        <div class="date-item">
           <AdjustText text={UPDATED_DATE_LABEL} />
-          <span class="space" />
           <FormattedDate date={updatedDate} />
         </div>
       )}
     </div>
     {tags && tags.length > 0 && (
-      <div class="tags">
+      <ul class="tags">
         {tags.map((tag) => (
-          <a class="tag" href={`/tags/${tag.id}/`}>
-            <AdjustText text={`${TAG_PREFIX}${tag.name}`} />
-          </a>
+          <li>
+            <a class="tag" href={`/tags/${tag.id}/`}>
+              <AdjustText text={`${TAG_PREFIX}${tag.name}`} />
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     )}
     <slot />
   </article>
@@ -57,24 +66,27 @@ const { title, description, publishedDate, updatedDate, tags } = Astro.props;
     font: typography.$font-body-small;
     color: colors.$color-on-background-variant;
     display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
     margin-top: 4px;
 
-    .updated {
-      margin-left: 12px;
-    }
-
-    .space {
-      margin-left: 4px;
+    .date-item {
+      display: flex;
+      gap: 4px;
     }
   }
 
   .tags {
     font: typography.$font-body-small;
-    margin: 2px -8px 32px 0;
+    list-style: none;
+    padding: 0;
+    margin: 2px 0 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
 
     .tag {
       display: inline-block;
-      margin-right: 8px;
       color: colors.$color-on-background-variant;
       text-decoration: none;
       border-radius: 2px;

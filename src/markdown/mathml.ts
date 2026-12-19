@@ -4,17 +4,20 @@ import temml from 'temml';
 
 function renderMathML(latex: string, displayMode: boolean): HastNode[] {
   try {
-    const mathml = temml.renderToString(latex, { displayMode });
+    const mathml = temml.renderToString(latex, {
+      displayMode,
+      throwOnError: true,
+    });
     const tree = htmlToHast(mathml, { fragment: true });
     return 'children' in tree ? tree.children : [tree];
   } catch (error) {
+    console.error(`[mathml] Failed to render LaTeX: ${latex}`, error);
     return [
       {
         type: 'element',
         tagName: 'span',
         properties: {
           className: ['mathml-error'],
-          style: 'color:#b22222',
           title: String(error),
         },
         children: [{ type: 'text', value: latex }],

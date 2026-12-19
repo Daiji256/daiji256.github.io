@@ -1,3 +1,14 @@
+:root {
+  color-scheme: light;
+  --color-background: #ffffff;
+  --color-on-background: #1a1d16;
+  --color-on-background-variant: #44483e;
+  --color-outline: #74796c;
+  --color-link: #0001b4;
+  --color-link-visited: #3f0071;
+  --color-error: #b22222;
+}
+
 body {
   font-family: typography.$font-family-sans;
   margin: 0;
@@ -7,7 +18,22 @@ body {
   line-break: strict;
   color: colors.$color-on-background;
   background-color: colors.$color-background;
-  min-height: 100lvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 h1,
@@ -30,8 +56,7 @@ ul {
 }
 
 hr {
-  width: calc(min(100%, dimensions.$screen-wrapper-max) - 32px);
-  margin: 0 auto;
+  @include dimensions.container;
   border: none;
   border-bottom: 1px solid colors.$color-outline;
 }
@@ -48,10 +73,10 @@ a {
 }
 
 main {
+  flex: 1 0 auto;
   font: typography.$font-body-medium;
-  margin: 0 auto;
-  padding: 24px 0 64px 0;
-  width: calc(min(100%, dimensions.$screen-wrapper-max) - 32px);
+  @include dimensions.container;
+  padding: 24px 0 64px;
 
   h1 {
     font: typography.$font-headline-h1;
@@ -89,7 +114,11 @@ main {
   }
 
   p {
-    text-align: justify;
+    text-align: start;
+
+    @media (min-width: 480px) {
+      text-align: justify;
+    }
   }
 
   ol,
@@ -131,6 +160,10 @@ main {
   }
 
   table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
     border-collapse: collapse;
     margin: 16px auto;
 
@@ -165,7 +198,7 @@ main {
   }
 
   pre {
-    outline: 1px solid colors.$color-outline;
+    border: 1px solid colors.$color-outline;
     border-radius: 2px;
 
     code {
@@ -182,6 +215,10 @@ main {
       list-style: none;
       width: fit-content;
       border-radius: 2px;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
 
       &::before {
         content: '';
@@ -221,18 +258,24 @@ main {
   }
 
   .footnotes {
-    padding-top: 32px;
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid colors.$color-outline;
 
     > h2 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
       overflow: hidden;
-      width: 100%;
-      height: 0px;
-      border: none;
-      border-bottom: 1px solid colors.$color-outline;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
     }
 
     p {
-      margin: 0 0 8px 0;
+      margin: 0 0 8px;
     }
   }
 
@@ -260,5 +303,29 @@ main {
     }
 
     @include links.interactive-outline($color: null);
+  }
+}
+
+@media print {
+  header nav,
+  .pagination {
+    display: none;
+  }
+
+  main {
+    width: 100%;
+    padding: 0;
+
+    pre,
+    table,
+    figure,
+    blockquote {
+      break-inside: avoid;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
   }
 }

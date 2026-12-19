@@ -6,13 +6,15 @@ import { type Tag } from '../../../models/tag';
 import { getAllContents } from '../../../utils/contents';
 import { extractTags, filterContentsByTag } from '../../../utils/tags';
 import { paginate } from '../../../utils/pagination';
+import { stripBackticks } from '../../../utils/adjustText';
+import { formatPageSuffix, formatTagDescription } from '../../../consts';
 
-type Props = {
+interface Props {
   tag: Tag;
   currentPage: number;
   pageLength: number;
   contents: ContentSummary[];
-};
+}
 
 export async function getStaticPaths() {
   const contents = await getAllContents();
@@ -35,11 +37,13 @@ export async function getStaticPaths() {
 }
 
 const { tag, currentPage, pageLength, contents } = Astro.props;
+const plainTagName = stripBackticks(tag.name);
+const pageSuffix = formatPageSuffix(currentPage);
 ---
 
 <BaseLayout
-  title={tag.name}
-  description={`タグ「${tag.name}」の投稿・活動一覧`}
+  title={`${plainTagName}${pageSuffix}`}
+  description={`${formatTagDescription(plainTagName)}${pageSuffix}`}
 >
   <ContentsPage
     title={tag.name}

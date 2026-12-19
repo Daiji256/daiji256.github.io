@@ -4,13 +4,13 @@ import Contents from './Contents.astro';
 import Pagination from './Pagination.astro';
 import { type ContentSummary } from '../models/contentSummary';
 
-type Props = {
+interface Props {
   title: string;
   contents: ContentSummary[];
   page: number;
   pageLength: number;
   baseUrl: string;
-};
+}
 
 const { title, contents, page, pageLength, baseUrl } = Astro.props;
 ---

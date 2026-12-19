@@ -29,16 +29,14 @@ const pickupPosts = PICKUP_POSTS.flatMap((id) => {
   <h2>
     <AdjustText text={PICKUP_TITLE} />
   </h2>
-  <div>
-    <Contents contents={pickupPosts} />
-  </div>
+  <Contents contents={pickupPosts} headingLevel="h3" />
   <h2>
     <AdjustText text={LINKS_TITLE} />
   </h2>
   <ul class="links">
     {LINKS.map((link) => (
       <li>
-        <a class="link" target="_blank" rel="nofollow noopener" href={link.url}>
+        <a target="_blank" rel="nofollow noopener" href={link.url}>
           <AdjustText text={link.name} />
         </a>
       </li>
@@ -48,14 +46,11 @@ const pickupPosts = PICKUP_POSTS.flatMap((id) => {
 
 <style lang="scss">
   .links {
-    margin: 0 -12px 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-
-    .link {
-      margin-right: 12px;
-    }
+    gap: 0 12px;
   }
 </style>

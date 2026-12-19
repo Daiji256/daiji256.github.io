@@ -8,5 +8,12 @@ export function adjustText(text: string): string {
     },
     hastPlugins: [adjustAkiPlugin],
   });
-  return html.replace(/<\/?p>/g, '').trim();
+  return html
+    .trim()
+    .replace(/^<p(?:\s[^>]*)?>([\s\S]*)<\/p>$/, '$1')
+    .trim();
+}
+
+export function stripBackticks(text: string): string {
+  return text.replaceAll('`', '');
 }

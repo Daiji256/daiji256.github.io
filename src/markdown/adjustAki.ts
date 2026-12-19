@@ -23,17 +23,27 @@ const RE_L_PM_CHAR = new RegExp(`^[${L_PM}]$`);
 const RE_R_PM_CHAR = new RegExp(`^[${R_PM}]$`);
 const RE_M_PM_CHAR = new RegExp(`^[${M_PM}]$`);
 
-const RE_JW_PAIR = new RegExp(`[${JPN}][${WRN}]|[${WRN}][${JPN}]`);
+const RE_JW_PAIR = new RegExp(`[${JPN}][${WRN}]|[${WRN}][${JPN}]`, 'g');
 const RE_LR_PM_PAIR = new RegExp(
   `[^${L_PM}${M_PM}][${L_PM}]|[${R_PM}][^${R_PM}${M_PM}]`,
+  'g',
 );
-const RE_M_PM_PAIR = new RegExp(`[^${M_PM}][${M_PM}]|[${M_PM}][^${M_PM}]`);
-const RE_D_PM_SPACE = new RegExp(`[${D_PM}]${EM_SP}`);
-const RE_L_PM_SINGLE = new RegExp(`[${L_PM}]`);
-const RE_R_PM_SINGLE = new RegExp(`[${R_PM}]`);
-const RE_M_PM_SINGLE = new RegExp(`[${M_PM}]`);
+const RE_M_PM_PAIR = new RegExp(`[^${M_PM}][${M_PM}]|[${M_PM}][^${M_PM}]`, 'g');
+const RE_D_PM_SPACE = new RegExp(`[${D_PM}]${EM_SP}`, 'g');
+const RE_L_PM_SINGLE = new RegExp(`[${L_PM}]`, 'g');
+const RE_R_PM_SINGLE = new RegExp(`[${R_PM}]`, 'g');
+const RE_M_PM_SINGLE = new RegExp(`[${M_PM}]`, 'g');
 
-const SKIP_TEXT_TAGS = new Set(['code', 'code-inline', 'pre']);
+const INLINE_SKIP_TEXT_TAGS = new Set(['code', 'kbd', 'samp', 'var']);
+const SKIP_TEXT_TAGS = new Set([
+  ...INLINE_SKIP_TEXT_TAGS,
+  'pre',
+  'math',
+  'svg',
+  'script',
+  'style',
+  'textarea',
+]);
 const BOUNDARY_TAGS = new Set([
   'p',
   'sup',
@@ -47,6 +57,30 @@ const BOUNDARY_TAGS = new Set([
   'tr',
   'th',
   'td',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'blockquote',
+  'div',
+  'section',
+  'article',
+  'aside',
+  'figure',
+  'figcaption',
+  'details',
+  'summary',
+  'dl',
+  'dt',
+  'dd',
+  'header',
+  'footer',
+  'nav',
+  'main',
+  'hr',
+  'math',
 ]);
 
 type CharKind = 'jpn' | 'wrn' | 'lpm' | 'rpm' | 'mpm' | 'oth';
@@ -137,7 +171,13 @@ function insertBoundaryAki(node: HastNode): EdgeKinds {
   }
 
   if (node.type === 'element' && SKIP_TEXT_TAGS.has(node.tagName)) {
-    return node.tagName === 'pre' ? {} : getTextEdgeKinds(node);
+    if (INLINE_SKIP_TEXT_TAGS.has(node.tagName)) {
+      return getTextEdgeKinds(node);
+    }
+    if (node.tagName === 'math' && node.properties?.display !== 'block') {
+      return getTextEdgeKinds(node);
+    }
+    return {};
   }
 
   const container = node as ParentNode;
@@ -170,10 +210,13 @@ function insertBoundaryAki(node: HastNode): EdgeKinds {
     return {};
   }
 
-  return {
-    first: childEdges[0]?.first,
-    last: childEdges[childEdges.length - 1]?.last,
-  };
+  let first: CharKind | undefined;
+  let last: CharKind | undefined;
+  for (const edge of childEdges) {
+    if (first === undefined && edge.first !== undefined) first = edge.first;
+    if (edge.last !== undefined) last = edge.last;
+  }
+  return { first, last };
 }
 
 function splitInsertAki(
@@ -183,17 +226,20 @@ function splitInsertAki(
 ): HastNode[] {
   return nodes.flatMap((node) => {
     if (node.type !== 'text') return [node];
+    const text = node.value;
     const result: HastNode[] = [];
-    let text = node.value;
-    while (true) {
-      const idx = text.search(regexp);
-      if (idx < 0) {
-        if (text.length > 0) result.push(makeTextNode(text));
-        break;
-      }
-      result.push(makeTextNode(text.slice(0, idx + 1)));
+    let cursor = 0;
+    regexp.lastIndex = 0;
+    let match: RegExpExecArray | null;
+    while ((match = regexp.exec(text)) !== null) {
+      const splitPos = match.index + 1;
+      result.push(makeTextNode(text.slice(cursor, splitPos)));
       result.push(makeSpanNode(className));
-      text = text.slice(idx + 1);
+      cursor = splitPos;
+      regexp.lastIndex = splitPos;
+    }
+    if (cursor < text.length) {
+      result.push(makeTextNode(text.slice(cursor)));
     }
     return result;
   });
@@ -202,17 +248,19 @@ function splitInsertAki(
 function splitReplaceDpAki(nodes: HastNode[]): HastNode[] {
   return nodes.flatMap((node) => {
     if (node.type !== 'text') return [node];
+    const text = node.value;
     const result: HastNode[] = [];
-    let text = node.value;
-    while (true) {
-      const idx = text.search(RE_D_PM_SPACE);
-      if (idx < 0) {
-        if (text.length > 0) result.push(makeTextNode(text));
-        break;
-      }
-      result.push(makeTextNode(text.slice(0, idx + 1)));
+    let cursor = 0;
+    RE_D_PM_SPACE.lastIndex = 0;
+    let match: RegExpExecArray | null;
+    while ((match = RE_D_PM_SPACE.exec(text)) !== null) {
+      result.push(makeTextNode(text.slice(cursor, match.index + 1)));
       result.push(makeSpanNode(CLASS_D_PM_AKI));
-      text = text.slice(idx + 2);
+      cursor = match.index + 2;
+      RE_D_PM_SPACE.lastIndex = cursor;
+    }
+    if (cursor < text.length) {
+      result.push(makeTextNode(text.slice(cursor)));
     }
     return result;
   });
@@ -225,17 +273,20 @@ function splitWrapPm(
 ): HastNode[] {
   return nodes.flatMap((node) => {
     if (node.type !== 'text') return [node];
+    const text = node.value;
     const result: HastNode[] = [];
-    let text = node.value;
-    while (true) {
-      const idx = text.search(regexp);
-      if (idx < 0) {
-        if (text.length > 0) result.push(makeTextNode(text));
-        break;
+    let cursor = 0;
+    regexp.lastIndex = 0;
+    let match: RegExpExecArray | null;
+    while ((match = regexp.exec(text)) !== null) {
+      if (match.index > cursor) {
+        result.push(makeTextNode(text.slice(cursor, match.index)));
       }
-      if (idx > 0) result.push(makeTextNode(text.slice(0, idx)));
-      result.push(makeSpanNode(className, text.charAt(idx)));
-      text = text.slice(idx + 1);
+      result.push(makeSpanNode(className, text.charAt(match.index)));
+      cursor = match.index + 1;
+    }
+    if (cursor < text.length) {
+      result.push(makeTextNode(text.slice(cursor)));
     }
     return result;
   });

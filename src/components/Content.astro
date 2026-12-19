@@ -4,53 +4,58 @@ import FormattedDate from './FormattedDate.astro';
 import { type ContentSummary } from '../models/contentSummary';
 import { TITLE_SEPARATOR, TAG_PREFIX, PLATFORM_PREFIX } from '../consts';
 
-type Props = {
+interface Props {
   content: ContentSummary;
-};
+  headingLevel?: 'h2' | 'h3';
+}
 
-const { content } = Astro.props;
+const { content, headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
 ---
 
-<div class="title">
-  {content.platform ? (
-    <a target="_blank" rel="nofollow noopener" href={content.url}>
-      <AdjustText
-        text={`${content.title}${TITLE_SEPARATOR}${content.platform.name}`}
-      />
-    </a>
-  ) : (
-    <a href={content.url}>
-      <AdjustText text={content.title} />
-    </a>
-  )}
-</div>
-<div class="description">
-  <AdjustText text={content.description} />
-</div>
-<ul class="supplement">
-  <li class="date">
-    <FormattedDate date={content.publishedDate} />
-  </li>
-  {content.platform && (
-    <li class="platform">
-      <a target="_blank" rel="nofollow noopener" href={content.platform.url}>
-        <AdjustText text={`${PLATFORM_PREFIX}${content.platform.name}`} />
+<article>
+  <Heading class="title">
+    {content.platform ? (
+      <a target="_blank" rel="nofollow noopener" href={content.url}>
+        <AdjustText
+          text={`${content.title}${TITLE_SEPARATOR}${content.platform.name}`}
+        />
       </a>
+    ) : (
+      <a href={content.url}>
+        <AdjustText text={content.title} />
+      </a>
+    )}
+  </Heading>
+  <p class="description">
+    <AdjustText text={content.description} />
+  </p>
+  <ul class="supplement">
+    <li class="date">
+      <FormattedDate date={content.publishedDate} />
     </li>
-  )}
-  {content.tags &&
-    content.tags.map((tag) => (
-      <li class="tag">
-        <a href={`/tags/${tag.id}/`}>
-          <AdjustText text={`${TAG_PREFIX}${tag.name}`} />
+    {content.platform && (
+      <li class="platform">
+        <a target="_blank" rel="nofollow noopener" href={content.platform.url}>
+          <AdjustText text={`${PLATFORM_PREFIX}${content.platform.name}`} />
         </a>
       </li>
-    ))}
-</ul>
+    )}
+    {content.tags &&
+      content.tags.map((tag) => (
+        <li class="tag">
+          <a href={`/tags/${tag.id}/`}>
+            <AdjustText text={`${TAG_PREFIX}${tag.name}`} />
+          </a>
+        </li>
+      ))}
+  </ul>
+</article>
 
 <style lang="scss">
   .title {
     font: typography.$font-title-large;
+    margin: 0;
 
     a {
       text-decoration: none;
@@ -61,31 +66,27 @@ const { content } = Astro.props;
   .description {
     font: typography.$font-body-small;
     color: colors.$color-on-background-variant;
-    margin-top: 4px;
+    margin: 4px 0 0;
+    text-align: start;
   }
 
   .supplement {
-    margin: 0 -8px 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
     display: flex;
     flex-wrap: wrap;
+    gap: 0 8px;
 
-    .date {
-      font: typography.$font-body-small;
-      margin-right: 12px;
-      color: colors.$color-on-background-variant;
-    }
-
+    .date,
     .platform {
       font: typography.$font-body-small;
-      margin-right: 12px;
+      margin-right: 4px;
       color: colors.$color-on-background-variant;
     }
 
     .tag {
       font: typography.$font-body-small;
-      margin-right: 8px;
     }
 
     a {

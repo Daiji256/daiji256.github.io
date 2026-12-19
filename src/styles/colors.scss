@@ -1,6 +1,7 @@
-$color-background: #ffffff;
-$color-on-background: #1a1d16;
-$color-on-background-variant: #44483e;
-$color-outline: #74796c;
-$color-link: #0001b4;
-$color-link-visited: #3f0071;
+$color-background: var(--color-background);
+$color-on-background: var(--color-on-background);
+$color-on-background-variant: var(--color-on-background-variant);
+$color-outline: var(--color-outline);
+$color-link: var(--color-link);
+$color-link-visited: var(--color-link-visited);
+$color-error: var(--color-error);

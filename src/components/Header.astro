@@ -5,6 +5,7 @@ import {
   POSTS_TITLE,
   ACTIVITIES_TITLE,
   TAGS_TITLE,
+  MAIN_NAV_LABEL,
 } from '../consts';
 
 const pathname = Astro.url.pathname;
@@ -18,7 +19,7 @@ const isTags = pathname.startsWith('/tags');
     <a class="title" href="/">
       <AdjustText text={SITE_TITLE} />
     </a>
-    <nav>
+    <nav aria-label={MAIN_NAV_LABEL}>
       <ul>
         <li>
           <a
@@ -50,7 +51,7 @@ const isTags = pathname.startsWith('/tags');
       </ul>
     </nav>
   </div>
-  <hr />
+  <hr aria-hidden="true" />
 </header>
 
 <style lang="scss">
@@ -58,9 +59,8 @@ const isTags = pathname.startsWith('/tags');
     .header-content {
       display: flex;
       align-items: baseline;
-      margin: 0 auto;
-      padding: 24px 0 18px 0;
-      width: calc(min(100%, dimensions.$screen-wrapper-max) - 32px);
+      @include dimensions.container;
+      padding: 24px 0 18px;
 
       a {
         color: inherit;
@@ -80,13 +80,15 @@ const isTags = pathname.startsWith('/tags');
 
         ul {
           display: flex;
-
-          li:not(:first-child) {
-            margin-left: 12px;
-          }
+          gap: 12px;
 
           .nav-item {
             display: inline;
+
+            &[aria-current='page'] {
+              text-decoration: underline 8%;
+              text-underline-offset: 4px;
+            }
           }
         }
       }

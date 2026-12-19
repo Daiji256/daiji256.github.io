@@ -14,7 +14,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => page !== `${SITE_URL}privacy-policy/`,
+      filter: (page) => page !== new URL('privacy-policy/', SITE_URL).href,
     }),
   ],
   markdown: {

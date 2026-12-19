@@ -8,9 +8,21 @@ interface Props {
   title: string;
   description: string;
   ogType?: 'website' | 'article';
+  noindex?: boolean;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  tags?: string[];
 }
 
-const { title: _title, description, ogType } = Astro.props;
+const {
+  title: _title,
+  description,
+  ogType,
+  noindex,
+  publishedTime,
+  modifiedTime,
+  tags,
+} = Astro.props;
 const title =
   _title === SITE_TITLE
     ? SITE_TITLE
@@ -20,7 +32,15 @@ const title =
 <!doctype html>
 <html lang="ja">
   <head>
-    <BaseHead title={title} description={description} ogType={ogType} />
+    <BaseHead
+      title={title}
+      description={description}
+      ogType={ogType}
+      noindex={noindex}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+      tags={tags}
+    />
   </head>
   <body>
     <Header />

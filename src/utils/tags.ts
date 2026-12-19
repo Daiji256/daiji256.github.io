@@ -36,7 +36,15 @@ export function extractTagsWithCount(
 }
 
 export function extractTags(contents: ContentSummary[]): Tag[] {
-  return extractTagsWithCount(contents).map(({ id, name }) => ({ id, name }));
+  const tags = new Map<string, Tag>();
+  for (const content of contents) {
+    for (const tag of content.tags ?? []) {
+      if (!tags.has(tag.id)) {
+        tags.set(tag.id, { id: tag.id, name: tag.name });
+      }
+    }
+  }
+  return Array.from(tags.values());
 }
 
 export function hasTag(content: ContentSummary, tagId: string): boolean {

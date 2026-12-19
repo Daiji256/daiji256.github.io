@@ -1,7 +1,12 @@
 ---
 ---
 
-L<span class="a">a</span>T<span class="e">e</span>X<style lang="scss">
+<!-- prettier-ignore -->
+<span><span class="sr-only">LaTeX</span><span aria-hidden="true">L<span class="a">a</span>T<span class="e">e</span>X</span></span>
+
+<style lang="scss">
+  @use '../../styles/tex';
+
   .a {
     text-transform: uppercase;
     line-height: 0;
@@ -12,10 +17,6 @@ L<span class="a">a</span>T<span class="e">e</span>X<style lang="scss">
   }
 
   .e {
-    text-transform: uppercase;
-    line-height: 0;
-    margin-left: -0.14em;
-    margin-right: -0.1em;
-    vertical-align: -0.2em;
+    @include tex.tex-e;
   }
 </style>

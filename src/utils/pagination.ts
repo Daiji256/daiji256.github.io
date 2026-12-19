@@ -11,6 +11,9 @@ export function paginate<T>(
   items: T[],
   pageSize: number = PAGE_SIZE,
 ): PaginatedPage<T>[] {
+  if (!Number.isInteger(pageSize) || pageSize <= 0) {
+    throw new RangeError(`pageSize must be a positive integer: ${pageSize}`);
+  }
   const pageLength = Math.ceil(items.length / pageSize);
   const pages: PaginatedPage<T>[] = [];
   for (let i = 0; i < pageLength; i++) {

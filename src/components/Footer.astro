@@ -9,7 +9,7 @@ import {
 ---
 
 <footer>
-  <hr />
+  <hr aria-hidden="true" />
   <div class="footer-content">
     <div class="copyright">
       <AdjustText text={COPYRIGHT} />
@@ -31,14 +31,12 @@ import {
 
 <style lang="scss">
   footer {
-    position: sticky;
-    top: 100lvh;
+    margin-top: auto;
 
     .footer-content {
       display: flex;
-      margin: 0 auto;
-      padding: 8px 0 24px 0;
-      width: calc(min(100%, dimensions.$screen-wrapper-max) - 32px);
+      @include dimensions.container;
+      padding: 8px 0 24px;
 
       .copyright {
         font: typography.$font-label-medium;
@@ -48,10 +46,9 @@ import {
       .nav {
         font: typography.$font-label-medium;
         margin-left: auto;
-
-        li:not(:first-child) {
-          margin-top: 8px;
-        }
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
 
         a {
           text-decoration: none;

@@ -1,5 +1,13 @@
 @use 'colors';
 
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid colors.$color-link;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
 @mixin interactive-outline($color: colors.$color-link) {
   @media (hover: hover) {
     &:hover {
@@ -16,6 +24,8 @@
     }
     outline: 1px solid;
   }
+
+  @include focus-ring;
 }
 
 @mixin interactive-underline($thickness: 8%) {
@@ -28,4 +38,6 @@
   &:active {
     text-decoration: underline $thickness;
   }
+
+  @include focus-ring;
 }

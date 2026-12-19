@@ -8,7 +8,11 @@ const { value } = Astro.props;
 
 <span class="color">
   <code>{value}</code>
-  <span class="color-box" style={`background-color: ${value};`}></span>
+  <span
+    class="color-box"
+    aria-hidden="true"
+    style={`background-color: ${value};`}
+  ></span>
 </span>
 
 <style lang="scss">

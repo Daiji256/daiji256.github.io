@@ -1,48 +1,66 @@
 ---
-type Props = {
+import { PAGINATION_LABEL, formatPageLabel } from '../consts';
+
+interface Props {
   current: number;
   pageLength: number;
   baseUrl: string;
-};
+}
 
 const { current, pageLength, baseUrl } = Astro.props;
 ---
 
 {pageLength > 1 && (
-  <nav class="pagination" aria-label="Pagination">
-    {Array.from({ length: pageLength }, (_, i) =>
-      current === i + 1 ? (
-        <span class="number selected" aria-current="page">
-          {i + 1}
-        </span>
-      ) : (
-        <a
-          class="number unselected"
-          href={`${baseUrl}${i > 0 ? `${i + 1}/` : ''}`}
-        >
-          {i + 1}
-        </a>
-      ),
-    )}
+  <nav class="pagination" aria-label={PAGINATION_LABEL}>
+    <ul>
+      {Array.from({ length: pageLength }, (_, i) => (
+        <li>
+          {current === i + 1 ? (
+            <span class="number" aria-current="page">
+              {i + 1}
+            </span>
+          ) : (
+            <a
+              class="number unselected"
+              href={`${baseUrl}${i > 0 ? `${i + 1}/` : ''}`}
+              aria-label={formatPageLabel(i + 1)}
+            >
+              {i + 1}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
   </nav>
 )}
 
 <style lang="scss">
   .pagination {
     margin-top: 24px;
-    text-align: center;
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
     .number {
       font: typography.$font-label-large;
       display: inline-block;
-      min-width: 24px;
-      margin: 0 4px;
-    }
+      min-width: 28px;
+      padding: 2px 4px;
+      box-sizing: border-box;
+      text-align: center;
 
-    .selected {
-      color: colors.$color-on-background-variant;
-      border-radius: 2px;
-      outline: 1px solid colors.$color-on-background-variant;
+      &[aria-current='page'] {
+        color: colors.$color-on-background-variant;
+        border-radius: 2px;
+        outline: 1px solid colors.$color-on-background-variant;
+      }
     }
 
     .unselected {

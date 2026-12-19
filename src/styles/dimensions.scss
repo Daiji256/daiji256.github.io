@@ -1,1 +1,6 @@
 $screen-wrapper-max: 773px;
+
+@mixin container {
+  width: calc(min(100%, $screen-wrapper-max) - 32px);
+  margin: 0 auto;
+}

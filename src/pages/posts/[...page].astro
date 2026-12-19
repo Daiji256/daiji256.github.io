@@ -4,13 +4,13 @@ import ContentsPage from '../../components/ContentsPage.astro';
 import { type ContentSummary } from '../../models/contentSummary';
 import { getPosts } from '../../utils/contents';
 import { paginate } from '../../utils/pagination';
-import { POSTS_TITLE, POSTS_DESCRIPTION } from '../../consts';
+import { POSTS_TITLE, POSTS_DESCRIPTION, formatPageSuffix } from '../../consts';
 
-type Props = {
+interface Props {
   currentPage: number;
   pageLength: number;
   posts: ContentSummary[];
-};
+}
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -25,9 +25,13 @@ export async function getStaticPaths() {
 }
 
 const { currentPage, pageLength, posts } = Astro.props;
+const pageSuffix = formatPageSuffix(currentPage);
 ---
 
-<BaseLayout title={POSTS_TITLE} description={POSTS_DESCRIPTION}>
+<BaseLayout
+  title={`${POSTS_TITLE}${pageSuffix}`}
+  description={`${POSTS_DESCRIPTION}${pageSuffix}`}
+>
   <ContentsPage
     title={POSTS_TITLE}
     contents={posts}

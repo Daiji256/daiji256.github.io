@@ -2,21 +2,29 @@
 import Content from './Content.astro';
 import { type ContentSummary } from '../models/contentSummary';
 
-type Props = {
+interface Props {
   contents: ContentSummary[];
-};
+  headingLevel?: 'h2' | 'h3';
+}
 
-const { contents } = Astro.props;
+const { contents, headingLevel = 'h2' } = Astro.props;
 ---
 
-{contents.map((content) => (
-  <div class="content">
-    <Content content={content} />
-  </div>
-))}
+<ul class="contents">
+  {contents.map((content) => (
+    <li class="content">
+      <Content content={content} headingLevel={headingLevel} />
+    </li>
+  ))}
+</ul>
 
 <style lang="scss">
-  .content:not(:first-child) {
-    margin-top: 24px;
+  .contents {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
   }
 </style>

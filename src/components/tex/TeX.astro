@@ -1,12 +1,13 @@
 ---
 ---
 
-T<span class="e">e</span>X<style lang="scss">
+<!-- prettier-ignore -->
+<span><span class="sr-only">TeX</span><span aria-hidden="true">T<span class="e">e</span>X</span></span>
+
+<style lang="scss">
+  @use '../../styles/tex';
+
   .e {
-    text-transform: uppercase;
-    line-height: 0;
-    margin-left: -0.14em;
-    margin-right: -0.1em;
-    vertical-align: -0.2em;
+    @include tex.tex-e;
   }
 </style>

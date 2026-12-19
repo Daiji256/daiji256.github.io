@@ -1,7 +1,7 @@
 ---
-type Props = {
+interface Props {
   date: Date;
-};
+}
 
 const { date } = Astro.props;
 const formatter = new Intl.DateTimeFormat('ja-JP', {

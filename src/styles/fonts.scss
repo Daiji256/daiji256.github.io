@@ -3,10 +3,7 @@ $font-display: fallback;
 
 @font-face {
   font-family: 't-sans';
-  src:
-    url('#{$font-base-url}/t-sans/t-sans-r.woff2') format('woff2'),
-    url('#{$font-base-url}/t-sans/t-sans-r.woff') format('woff'),
-    url('#{$font-base-url}/t-sans/t-sans-r.otf') format('opentype');
+  src: url('#{$font-base-url}/t-sans/t-sans-r.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: $font-display;
@@ -14,10 +11,7 @@ $font-display: fallback;
 
 @font-face {
   font-family: 't-sans';
-  src:
-    url('#{$font-base-url}/t-sans/t-sans-ri.woff2') format('woff2'),
-    url('#{$font-base-url}/t-sans/t-sans-ri.woff') format('woff'),
-    url('#{$font-base-url}/t-sans/t-sans-ri.otf') format('opentype');
+  src: url('#{$font-base-url}/t-sans/t-sans-ri.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: $font-display;
@@ -25,10 +19,7 @@ $font-display: fallback;
 
 @font-face {
   font-family: 't-sans';
-  src:
-    url('#{$font-base-url}/t-sans/t-sans-b.woff2') format('woff2'),
-    url('#{$font-base-url}/t-sans/t-sans-b.woff') format('woff'),
-    url('#{$font-base-url}/t-sans/t-sans-b.otf') format('opentype');
+  src: url('#{$font-base-url}/t-sans/t-sans-b.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: $font-display;
@@ -36,10 +27,7 @@ $font-display: fallback;
 
 @font-face {
   font-family: 't-sans';
-  src:
-    url('#{$font-base-url}/t-sans/t-sans-bi.woff2') format('woff2'),
-    url('#{$font-base-url}/t-sans/t-sans-bi.woff') format('woff'),
-    url('#{$font-base-url}/t-sans/t-sans-bi.otf') format('opentype');
+  src: url('#{$font-base-url}/t-sans/t-sans-bi.woff2') format('woff2');
   font-weight: 700;
   font-style: italic;
   font-display: $font-display;
@@ -47,10 +35,7 @@ $font-display: fallback;
 
 @font-face {
   font-family: 't-mono';
-  src:
-    url('#{$font-base-url}/t-mono/t-mono-r.woff2') format('woff2'),
-    url('#{$font-base-url}/t-mono/t-mono-r.woff') format('woff'),
-    url('#{$font-base-url}/t-mono/t-mono-r.otf') format('opentype');
+  src: url('#{$font-base-url}/t-mono/t-mono-r.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: $font-display;
@@ -58,10 +43,7 @@ $font-display: fallback;
 
 @font-face {
   font-family: 't-mono';
-  src:
-    url('#{$font-base-url}/t-mono/t-mono-ri.woff2') format('woff2'),
-    url('#{$font-base-url}/t-mono/t-mono-ri.woff') format('woff'),
-    url('#{$font-base-url}/t-mono/t-mono-ri.otf') format('opentype');
+  src: url('#{$font-base-url}/t-mono/t-mono-ri.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: $font-display;
@@ -69,10 +51,7 @@ $font-display: fallback;
 
 @font-face {
   font-family: 't-mono';
-  src:
-    url('#{$font-base-url}/t-mono/t-mono-b.woff2') format('woff2'),
-    url('#{$font-base-url}/t-mono/t-mono-b.woff') format('woff'),
-    url('#{$font-base-url}/t-mono/t-mono-b.otf') format('opentype');
+  src: url('#{$font-base-url}/t-mono/t-mono-b.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: $font-display;
@@ -80,10 +59,7 @@ $font-display: fallback;
 
 @font-face {
   font-family: 't-mono';
-  src:
-    url('#{$font-base-url}/t-mono/t-mono-bi.woff2') format('woff2'),
-    url('#{$font-base-url}/t-mono/t-mono-bi.woff') format('woff'),
-    url('#{$font-base-url}/t-mono/t-mono-bi.otf') format('opentype');
+  src: url('#{$font-base-url}/t-mono/t-mono-bi.woff2') format('woff2');
   font-weight: 700;
   font-style: italic;
   font-display: $font-display;
@@ -91,10 +67,7 @@ $font-display: fallback;
 
 @font-face {
   font-family: 't-math';
-  src:
-    url('#{$font-base-url}/t-math/t-math-r.woff2') format('woff2'),
-    url('#{$font-base-url}/t-math/t-math-r.woff') format('woff'),
-    url('#{$font-base-url}/t-math/t-math-r.otf') format('opentype');
+  src: url('#{$font-base-url}/t-math/t-math-r.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: $font-display;
@@ -102,10 +75,7 @@ $font-display: fallback;
 
 @font-face {
   font-family: 'tj-sans';
-  src:
-    url('#{$font-base-url}/tj-sans/tj-sans-r.woff2') format('woff2'),
-    url('#{$font-base-url}/tj-sans/tj-sans-r.woff') format('woff'),
-    url('#{$font-base-url}/tj-sans/tj-sans-r.ttf') format('truetype');
+  src: url('#{$font-base-url}/tj-sans/tj-sans-r.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   size-adjust: 92.5%;
@@ -114,10 +84,7 @@ $font-display: fallback;
 
 @font-face {
   font-family: 'tj-sans';
-  src:
-    url('#{$font-base-url}/tj-sans/tj-sans-b.woff2') format('woff2'),
-    url('#{$font-base-url}/tj-sans/tj-sans-b.woff') format('woff'),
-    url('#{$font-base-url}/tj-sans/tj-sans-b.ttf') format('truetype');
+  src: url('#{$font-base-url}/tj-sans/tj-sans-b.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   size-adjust: 92.5%;

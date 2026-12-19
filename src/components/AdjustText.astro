@@ -9,4 +9,4 @@ const { text } = Astro.props;
 const adjustTextHtml = adjustText(text);
 ---
 
-<span set:html={adjustTextHtml} />
+<Fragment set:html={adjustTextHtml} />
