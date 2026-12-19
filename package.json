@@ -7,8 +7,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "format": "prettier . --write --plugin=prettier-plugin-astro && eslint --fix .",
-    "lint": "prettier . --check --plugin=prettier-plugin-astro && eslint ."
+    "format": "prettier . --write && eslint --fix .",
+    "lint": "prettier . --check && eslint ."
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

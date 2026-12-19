@@ -1,6 +1,6 @@
 ---
 import Umami from './Umami.astro';
-import { SITE_TITLE, SITE_URL } from '../consts';
+import { SITE_TITLE } from '../consts';
 import '../styles/fonts.scss';
 import '../styles/global.scss';
 import '../styles/adjust-aki.scss';
@@ -13,6 +13,8 @@ interface Props {
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL('/images/og-image.png', Astro.site);
+const twitterImageURL = new URL('/images/twitter-image.png', Astro.site);
 
 const isProd = import.meta.env.PROD;
 const { title, description, ogType = 'website' } = Astro.props;
@@ -61,7 +63,6 @@ const { title, description, ogType = 'website' } = Astro.props;
 />
 
 <title>{title}</title>
-<meta name="title" content={title} />
 <meta name="description" content={description} />
 
 <meta property="og:site_name" content={SITE_TITLE} />
@@ -69,8 +70,8 @@ const { title, description, ogType = 'website' } = Astro.props;
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={`${SITE_URL}images/og-image.png`} />
+<meta property="og:image" content={ogImageURL} />
 <meta property="og:locale" content="ja_JP" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:site" content="@Daiji256" />
-<meta name="twitter:image" content={`${SITE_URL}images/twitter-image.png`} />
+<meta name="twitter:image" content={twitterImageURL} />

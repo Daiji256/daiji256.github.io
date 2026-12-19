@@ -101,6 +101,28 @@ function makeSpanNode(className: string, value?: string): HastNode {
   };
 }
 
+function getTextEdgeKinds(node: HastNode): EdgeKinds {
+  if (node.type === 'text') {
+    if (node.value.length === 0) return {};
+    return {
+      first: classifyChar(node.value.slice(0, 1)),
+      last: classifyChar(node.value.slice(-1)),
+    };
+  }
+  const container = node as ParentNode;
+  if (!Array.isArray(container.children) || container.children.length === 0) {
+    return {};
+  }
+  let first: CharKind | undefined;
+  let last: CharKind | undefined;
+  for (const child of container.children) {
+    const edge = getTextEdgeKinds(child);
+    if (first === undefined && edge.first !== undefined) first = edge.first;
+    if (edge.last !== undefined) last = edge.last;
+  }
+  return { first, last };
+}
+
 /**
  * Single bottom-up pass that computes first/last character kinds across
  * inline element boundaries and inserts spacing spans between adjacent siblings.
@@ -112,6 +134,10 @@ function insertBoundaryAki(node: HastNode): EdgeKinds {
       first: classifyChar(node.value.slice(0, 1)),
       last: classifyChar(node.value.slice(-1)),
     };
+  }
+
+  if (node.type === 'element' && SKIP_TEXT_TAGS.has(node.tagName)) {
+    return node.tagName === 'pre' ? {} : getTextEdgeKinds(node);
   }
 
   const container = node as ParentNode;

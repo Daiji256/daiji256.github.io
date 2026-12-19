@@ -10,9 +10,6 @@ export default [
   ...ts.configs.recommended,
   ...astro.configs.recommended,
   {
-    files: ['**/*.{js,mjs,cjs,ts}'],
-  },
-  {
     languageOptions: {
       globals: {
         ...globals.browser,

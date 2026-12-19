@@ -7,6 +7,7 @@ import { paginate } from '../../utils/pagination';
 import { ACTIVITIES_TITLE, ACTIVITIES_DESCRIPTION } from '../../consts';
 
 type Props = {
+  currentPage: number;
   pageLength: number;
   activities: ContentSummary[];
 };
@@ -16,22 +17,21 @@ export async function getStaticPaths() {
   return paginate(activities).map((page) => ({
     params: page.params,
     props: {
+      currentPage: page.currentPage,
       pageLength: page.pageLength,
       activities: page.items,
     },
   }));
 }
 
-const { page: _page } = Astro.params;
-const { pageLength, activities } = Astro.props;
-const page = _page ? Number(_page) : 1;
+const { currentPage, pageLength, activities } = Astro.props;
 ---
 
 <BaseLayout title={ACTIVITIES_TITLE} description={ACTIVITIES_DESCRIPTION}>
   <ContentsPage
     title={ACTIVITIES_TITLE}
     contents={activities}
-    page={page}
+    page={currentPage}
     pageLength={pageLength}
     baseUrl="/activities/"
   />

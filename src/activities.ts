@@ -1,4 +1,15 @@
-export const ACTIVITIES = [
+import { type Tag } from './models/tag';
+
+export type Activity = {
+  platform: { name: string; url: string };
+  title: string;
+  description: string;
+  publishedDate: string;
+  tags: Tag[];
+  url: string;
+};
+
+export const ACTIVITIES: Activity[] = [
   {
     platform: {
       name: 'Google Play',

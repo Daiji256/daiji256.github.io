@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdjustText from '../components/AdjustText.astro';
-import Content from '../components/Content.astro';
+import Contents from '../components/Contents.astro';
 import { getPosts } from '../utils/contents';
 import {
   SITE_TITLE,
@@ -30,11 +30,7 @@ const pickupPosts = PICKUP_POSTS.flatMap((id) => {
     <AdjustText text={PICKUP_TITLE} />
   </h2>
   <div>
-    {pickupPosts.map((post) => (
-      <div class="post">
-        <Content content={post} />
-      </div>
-    ))}
+    <Contents contents={pickupPosts} />
   </div>
   <h2>
     <AdjustText text={LINKS_TITLE} />
@@ -51,10 +47,6 @@ const pickupPosts = PICKUP_POSTS.flatMap((id) => {
 </BaseLayout>
 
 <style lang="scss">
-  .post:not(:first-child) {
-    margin-top: 24px;
-  }
-
   .links {
     margin: 0 -12px 0 0;
     padding: 0;

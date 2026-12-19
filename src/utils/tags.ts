@@ -39,11 +39,6 @@ export function extractTags(contents: ContentSummary[]): Tag[] {
   return extractTagsWithCount(contents).map(({ id, name }) => ({ id, name }));
 }
 
-export async function getAllTags(contents?: ContentSummary[]): Promise<Tag[]> {
-  const allContents = contents ?? (await getAllContents());
-  return extractTags(allContents);
-}
-
 export function hasTag(content: ContentSummary, tagId: string): boolean {
   return content.tags?.some((tag) => tag.id === tagId) ?? false;
 }

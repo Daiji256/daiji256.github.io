@@ -14,7 +14,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => page !== 'https://daiji256.github.io/privacy-policy/',
+      filter: (page) => page !== `${SITE_URL}privacy-policy/`,
     }),
   ],
   markdown: {
@@ -37,7 +37,6 @@ export default defineConfig({
     css: {
       preprocessorOptions: {
         scss: {
-          api: 'modern-compiler',
           additionalData:
             '@use "/src/styles/colors.scss"; @use "/src/styles/typography.scss"; @use "/src/styles/dimensions.scss"; @use "/src/styles/links.scss";',
         },
