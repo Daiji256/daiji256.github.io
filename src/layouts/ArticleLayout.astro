@@ -23,8 +23,8 @@ const plainTags = tags?.map((tag) => stripBackticks(tag.name));
 ---
 
 <BaseLayout
-  title={title}
-  description={description}
+  title={stripBackticks(title)}
+  description={stripBackticks(description)}
   ogType="article"
   publishedTime={publishedDate}
   modifiedTime={updatedDate}

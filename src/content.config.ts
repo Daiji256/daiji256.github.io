@@ -23,7 +23,7 @@ const posts = defineCollection({
       tags: z
         .array(
           z.object({
-            id: z.string().regex(/^[a-z0-9-]+$/),
+            id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
             name: z.string(),
           }),
         )

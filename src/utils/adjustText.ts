@@ -10,7 +10,7 @@ export function adjustText(text: string): string {
   });
   return html
     .trim()
-    .replace(/^<p(?:\s[^>]*)?>([\s\S]*)<\/p>$/, '$1')
+    .replace(/^<p(?:\s[^>]*)?>((?:(?!<\/p>)[\s\S])*)<\/p>$/, '$1')
     .trim();
 }
 

@@ -80,7 +80,6 @@ const BOUNDARY_TAGS = new Set([
   'nav',
   'main',
   'hr',
-  'math',
 ]);
 
 type CharKind = 'jpn' | 'wrn' | 'lpm' | 'rpm' | 'mpm' | 'oth';

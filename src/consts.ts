@@ -11,7 +11,11 @@ export const TAGS_TITLE = 'タグ';
 export const TAGS_DESCRIPTION = 'Daiji256のタグ一覧';
 export const PRIVACY_POLICY_TITLE = 'プライバシーポリシー';
 export const CONTACT_TITLE = 'お問い合わせ';
-export const COPYRIGHT = `Copyright ${new Date().getFullYear()} Daiji256`;
+const CURRENT_YEAR = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Tokyo',
+  year: 'numeric',
+}).format(new Date());
+export const COPYRIGHT = `Copyright ${CURRENT_YEAR} Daiji256`;
 export const PUBLISHED_DATE_LABEL = '公開';
 export const UPDATED_DATE_LABEL = '更新';
 export const FOOTNOTE_LABEL = '脚注';
