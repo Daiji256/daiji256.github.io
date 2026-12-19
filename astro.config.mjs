@@ -1,13 +1,13 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { unified } from '@astrojs/markdown-remark';
-import remarkMath from 'remark-math';
-import rehypeMathML from '@daiji256/rehype-mathml';
-import rehypeQuotes from 'rehype-quotes';
-import rehypeAdjustAki from 'rehype-adjust-aki';
-import rehypeExternalLinks from 'rehype-external-links';
+import { satteri } from '@astrojs/markdown-satteri';
 import { FOOTNOTE_LABEL, FOOTNOTE_BACK_LABEL, SITE_URL } from './src/consts';
+import {
+  adjustAkiPlugin,
+  externalLinksPlugin,
+  mathmlPlugin,
+} from './src/markdown';
 
 export default defineConfig({
   site: SITE_URL,
@@ -20,32 +20,17 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: 'shiki',
     shikiConfig: { theme: 'github-light-high-contrast' },
-    processor: unified({
-      remarkPlugins: [remarkMath],
-      rehypePlugins: [
-        rehypeMathML,
-        rehypeQuotes,
-        rehypeAdjustAki,
-        [
-          rehypeExternalLinks,
-          {
-            target: ['_blank'],
-            rel: ['nofollow', 'noopener'],
+    processor: satteri({
+      features: {
+        math: true,
+        gfm: {
+          footnotes: {
+            label: FOOTNOTE_LABEL,
+            backLabel: `{reference}${FOOTNOTE_BACK_LABEL}`,
           },
-        ],
-      ],
-      remarkRehype: {
-        footnoteLabelProperties: { className: ['footnote'] },
-        footnoteLabel: FOOTNOTE_LABEL,
-        footnoteBackLabel(referenceIndex, rereferenceIndex) {
-          return (
-            referenceIndex +
-            1 +
-            (rereferenceIndex > 1 ? '-' + rereferenceIndex : '') +
-            FOOTNOTE_BACK_LABEL
-          );
         },
       },
+      hastPlugins: [mathmlPlugin, adjustAkiPlugin, externalLinksPlugin],
     }),
   },
   vite: {

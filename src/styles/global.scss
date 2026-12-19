@@ -220,14 +220,18 @@ main {
 
   .footnotes {
     padding-top: 32px;
-  }
 
-  .footnote {
-    overflow: hidden;
-    width: 100%;
-    height: 0px;
-    border: none;
-    border-bottom: 1px solid colors.$color-outline;
+    > h2 {
+      overflow: hidden;
+      width: 100%;
+      height: 0px;
+      border: none;
+      border-bottom: 1px solid colors.$color-outline;
+    }
+
+    p {
+      margin: 0 0 8px 0;
+    }
   }
 
   sup {
@@ -254,11 +258,5 @@ main {
     }
 
     @include links.interactive-outline($color: null);
-  }
-
-  .footnotes {
-    p {
-      margin: 0 0 8px 0;
-    }
   }
 }

@@ -1,20 +1,12 @@
-import { unified } from 'unified';
-import remarkParse from 'remark-parse';
-import remarkRehype from 'remark-rehype';
-import rehypeQuotes from 'rehype-quotes';
-import rehypeAdjustAki from 'rehype-adjust-aki';
-import rehypeStringify from 'rehype-stringify';
-
-const processor = unified()
-  .use(remarkParse)
-  .use(remarkRehype)
-  .use(rehypeQuotes)
-  .use(rehypeAdjustAki)
-  .use(rehypeStringify);
+import { markdownToHtml } from 'satteri';
+import { adjustAkiPlugin } from '../markdown';
 
 export function adjustText(text: string): string {
-  return processor
-    .processSync(text)
-    .toString()
-    .replace(/<\/?p>/g, '');
+  const { html } = markdownToHtml(text, {
+    features: {
+      smartPunctuation: { quotes: true, dashes: false, ellipses: false },
+    },
+    hastPlugins: [adjustAkiPlugin],
+  });
+  return html.replace(/<\/?p>/g, '').trim();
 }
