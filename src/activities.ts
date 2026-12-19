@@ -29,7 +29,7 @@ export const ACTIVITIES: Activity[] = [
       name: '長岡高専',
       url: 'https://www.nagaoka-ct.ac.jp/',
     },
-    title: '長岡高専・電子制御工学科・最近のできごと2023No.4 | 卒業式&修了式',
+    title: '長岡高専・電子制御工学科・最近のできごと2021No.4 | 卒業式&修了式',
     description:
       'アオーレ長岡のアリーナを会場として，第56回卒業式・第21回専攻科修了式が挙行されました。電子制御工学科からは29名が卒業となり，代表で明田川さんが卒業証書を校長から受け取りました。また，電子制御工学科出身の専攻科生7名が修了しました。',
     publishedDate: '2022-03-19T00:00:00+09:00',
@@ -290,7 +290,7 @@ export const ACTIVITIES: Activity[] = [
     title: 'Navigation ComposeにおけるViewModelでの引数の受け取り方4選と比較',
     description:
       'はじめに Navigation Compose 2.8.0以降では、シリアル化可能なクラスを用いて、型安全に画面間でデータを渡せるようになりました。 本記事では、「画面遷移時の引数を ViewModel でどの受け取るか」に焦点を当て、4つの方法を紹介し比較します。すべて...',
-    publishedDate: '2025-06-14T09:40:18+09:00',
+    publishedDate: '2025-06-13T00:00:00+09:00',
     tags: [
       { id: 'android', name: 'Android' },
       { id: 'kotlin', name: 'Kotlin' },
@@ -312,7 +312,7 @@ export const ACTIVITIES: Activity[] = [
       { id: 'intent', name: 'Intent' },
       { id: 'compose', name: 'Compose' },
     ],
-    url: 'https://qiita.com/Daiji256/items/a5bbb5408fc1ffa69694',
+    url: 'https://qiita.com/Daiji256/items/bca5a43afe85fec698d2',
   },
   {
     platform: { name: 'Qiita', url: 'https://qiita.com/Daiji256' },
@@ -326,7 +326,7 @@ export const ACTIVITIES: Activity[] = [
       { id: 'kotlin', name: 'Kotlin' },
       { id: 'snackbar', name: 'Snackbar' },
       { id: 'compose', name: 'Compose' },
-      { id: 'composition-locale', name: '`CompositionLocal`' },
+      { id: 'composition-local', name: '`CompositionLocal`' },
     ],
     url: 'https://qiita.com/Daiji256/items/59e2c676ce92b1f97058',
   },
@@ -340,7 +340,7 @@ export const ACTIVITIES: Activity[] = [
       { id: 'android', name: 'Android' },
       { id: 'kotlin', name: 'Kotlin' },
       { id: 'flow', name: '`Flow`' },
-      { id: 'stateflow', name: '`StateFlow`' },
+      { id: 'state-flow', name: '`StateFlow`' },
       { id: 'coroutines', name: 'Coroutines' },
     ],
     url: 'https://qiita.com/Daiji256/items/eb1a32c4dcaa087769f3',
@@ -649,7 +649,7 @@ export const ACTIVITIES: Activity[] = [
       { id: 'kotlin', name: 'Kotlin' },
       { id: 'compose', name: 'Compose' },
       { id: 'jetpack-compose', name: 'Jetpack Compose' },
-      { id: 'composition-locale', name: '`CompositionLocal`' },
+      { id: 'composition-local', name: '`CompositionLocal`' },
     ],
     url: 'https://qiita.com/Daiji256/items/35c8d482f7c7250f0985',
   },
