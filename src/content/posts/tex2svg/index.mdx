@@ -2,7 +2,7 @@
 title: '超高速な数式表示（KaTeXより高速！）'
 description: 'Webサイトで数式を表示したいというニーズはたくさんあります。数式表示のために、通信量が増えたり、表示が遅くなったりするのはストレスです。そのストレスをできるだけ軽減するために、数式をインラインSVGで簡単に表示する方法を紹介します。'
 publishedDate: 2021-11-12T00:00:00+09:00
-updatedDate: 2026-09-13T00:00:00+09:00
+updatedDate: 2026-12-20T23:31:42+09:00
 tags:
   [
     { id: 'hugo', name: 'Hugo' },
@@ -116,7 +116,7 @@ Shortcodeの引数を指定して表示方法の選択ができたほうが便�
 となる。
 
 インライン表示の数式は
-{{< hgblock display >}}< tex2svg >}}
+{{< tex2svg >}}
   (f \ast g)(t)=\int_{-\infty}^{\infty} f(\tau) g(t - \tau) \, \mathrm{d}\tau
 {{< /tex2svg >}}
 となる。
@@ -210,7 +210,7 @@ replace .Inner "\\bm" "\\boldsymbol"
 
 ### `tex2svg`
 
-MathJaxにはパッケージを追加したり、フォントを変更する機能があります。`tex2svg`ではデフォルト状態になっています。MathJaxの設定をやりたい場合は自分でAPIを用意してください。ソースコードは[`tex2svg`](https://github.com/atishay/tex2svg/)を参考にすれば良いと思います。ローカルでHugoを使う場合は`localhost:3000`にAPIをたてたとしたら、`https://tex2svg.herokuapp.com/`<JwAki />を`http://localhost:3030/`<JwAki />に置きかえらば良いです。僕はGitHub Actionsで`hugo`しているので、`tex2svg`を直接利用しています[^myapi]。
+MathJaxにはパッケージを追加したり、フォントを変更する機能があります。`tex2svg`ではデフォルト状態になっています。MathJaxの設定をやりたい場合は自分でAPIを用意してください。ソースコードは[`tex2svg`](https://github.com/atishay/tex2svg/)を参考にすれば良いと思います。ローカルでHugoを使う場合は`localhost:3000`にAPIをたてたとしたら、`https://tex2svg.herokuapp.com/`<JwAki />を`http://localhost:3000/`<JwAki />に置きかえれば良いです。僕はGitHub Actionsで`hugo`しているので、`tex2svg`を直接利用しています[^myapi]。
 
 [^myapi]: まあ、自分でHerokuとかRepl.itとかでAPIを公開すればいいんだけどね…
 
