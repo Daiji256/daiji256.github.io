@@ -14,7 +14,8 @@
       @if $color {
         color: $color;
       }
-      outline: 1px dashed;
+      text-decoration: underline 1px;
+      text-underline-offset: 0.25em;
     }
   }
 
@@ -22,21 +23,24 @@
     @if $color {
       color: $color;
     }
-    outline: 1px solid;
+    text-decoration: underline 1px;
+    text-underline-offset: 0.25em;
   }
 
   @include focus-ring;
 }
 
-@mixin interactive-underline($thickness: 8%) {
+@mixin interactive-underline($thickness: 1.5px) {
   @media (hover: hover) {
     &:hover {
       text-decoration: underline $thickness;
+      text-underline-offset: 0.25em;
     }
   }
 
   &:active {
     text-decoration: underline $thickness;
+    text-underline-offset: 0.25em;
   }
 
   @include focus-ring;

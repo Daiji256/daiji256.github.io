@@ -63,7 +63,9 @@ hr {
 
 a {
   color: colors.$color-link;
-  text-decoration: underline 4%;
+  text-decoration: underline 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.25em;
 
   &:visited {
     color: colors.$color-link-visited;
@@ -76,38 +78,53 @@ main {
   flex: 1 0 auto;
   font: typography.$font-body-medium;
   @include dimensions.container;
-  padding: 24px 0 64px;
+  padding: 32px 0 64px;
 
   h1 {
     font: typography.$font-headline-h1;
+    margin-bottom: 16px;
   }
 
   h2 {
     font: typography.$font-headline-h2;
+    margin-bottom: 16px;
+
+    &:not(:first-child) {
+      margin-top: 48px;
+    }
   }
 
   h3 {
     font: typography.$font-headline-h3;
+    margin-bottom: 12px;
+
+    &:not(:first-child) {
+      margin-top: 32px;
+    }
   }
 
   h4 {
     font: typography.$font-headline-h4;
+    margin-bottom: 8px;
+
+    &:not(:first-child) {
+      margin-top: 24px;
+    }
   }
 
   h5 {
     font: typography.$font-headline-h5;
+    margin-bottom: 8px;
+
+    &:not(:first-child) {
+      margin-top: 24px;
+    }
   }
 
   h6 {
     font: typography.$font-headline-h6;
-  }
+    margin-bottom: 8px;
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
     &:not(:first-child) {
       margin-top: 24px;
     }
@@ -115,6 +132,7 @@ main {
 
   p {
     text-align: start;
+    margin: 0 0 16px;
 
     @media (min-width: 480px) {
       text-align: justify;
@@ -124,6 +142,12 @@ main {
   ol,
   ul {
     padding-left: 24px;
+    margin-bottom: 16px;
+
+    ol,
+    ul {
+      margin-bottom: 0;
+    }
   }
 
   ol {
@@ -138,16 +162,6 @@ main {
     font-weight: 700;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  p,
-  ul,
-  ol,
-  img,
   pre {
     margin-bottom: 16px;
   }
@@ -156,7 +170,7 @@ main {
     display: block;
     max-width: 100%;
     height: auto;
-    margin: 0 auto;
+    margin: 0 auto 16px;
   }
 
   table {
@@ -165,12 +179,13 @@ main {
     max-width: 100%;
     overflow-x: auto;
     border-collapse: collapse;
-    margin: 16px auto;
+    margin: 24px auto;
+    font: typography.$font-body-small;
 
     td,
     th {
       border: 0;
-      padding: 2px 8px;
+      padding: 8px 12px;
     }
 
     tr:first-child th {
@@ -185,12 +200,18 @@ main {
 
   hr {
     width: 100%;
+    margin: 32px 0;
   }
 
   blockquote {
-    margin: 0;
-    padding: 0 0 0 12px;
+    margin: 0 0 16px;
+    padding: 0 0 0 16px;
     border-left: 2px solid colors.$color-outline;
+    color: colors.$color-on-background-variant;
+
+    > :last-child {
+      margin-bottom: 0;
+    }
   }
 
   code {
@@ -208,17 +229,18 @@ main {
     code {
       display: block;
       width: fit-content;
-      padding: 12px;
+      padding: 12px 16px;
       font: typography.$font-code-medium;
     }
   }
 
   details {
+    margin-bottom: 16px;
+
     summary {
       cursor: pointer;
       list-style: none;
       width: fit-content;
-      border-radius: 2px;
 
       &::-webkit-details-marker {
         display: none;
@@ -254,9 +276,13 @@ main {
     }
 
     &[open] {
-      summary::before {
-        mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14'><path stroke='black' stroke-width='1' d='M1.5 7h11'/></svg>")
-          center/contain no-repeat;
+      summary {
+        margin-bottom: 8px;
+
+        &::before {
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14'><path stroke='black' stroke-width='1' d='M1.5 7h11'/></svg>")
+            center/contain no-repeat;
+        }
       }
     }
   }
@@ -265,6 +291,8 @@ main {
     margin-top: 48px;
     padding-top: 16px;
     border-top: 1px solid colors.$color-outline;
+    font: typography.$font-body-small;
+    color: colors.$color-on-background-variant;
 
     > h2 {
       position: absolute;
@@ -287,7 +315,6 @@ main {
     a {
       font-weight: 700;
       text-decoration: none;
-      border-radius: 2px;
 
       &:visited {
         color: colors.$color-link;
@@ -300,7 +327,6 @@ main {
   .data-footnote-backref {
     font-weight: 700;
     text-decoration: none;
-    border-radius: 2px;
 
     &:visited {
       color: colors.$color-link;

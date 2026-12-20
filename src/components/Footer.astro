@@ -35,24 +35,28 @@ import {
 
     .footer-content {
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
       @include dimensions.container;
-      padding: 8px 0 24px;
+      padding: 16px 0 32px;
+      color: colors.$color-on-background-variant;
 
       .copyright {
         font: typography.$font-label-medium;
-        margin-right: 12px;
       }
 
       .nav {
         font: typography.$font-label-medium;
         margin-left: auto;
         display: flex;
-        flex-direction: column;
-        gap: 8px;
+        flex-wrap: wrap;
+        gap: 8px 16px;
 
         a {
+          color: inherit;
           text-decoration: none;
-          @include links.interactive-underline;
+          @include links.interactive-outline;
         }
       }
     }

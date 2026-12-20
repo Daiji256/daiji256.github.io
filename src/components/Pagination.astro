@@ -36,7 +36,7 @@ const { current, pageLength, baseUrl } = Astro.props;
 
 <style lang="scss">
   .pagination {
-    margin-top: 24px;
+    margin-top: 32px;
 
     ul {
       margin: 0;
@@ -50,24 +50,24 @@ const { current, pageLength, baseUrl } = Astro.props;
 
     .number {
       font: typography.$font-label-large;
-      display: inline-block;
-      min-width: 28px;
-      padding: 2px 4px;
-      box-sizing: border-box;
-      text-align: center;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
 
       &[aria-current='page'] {
-        color: colors.$color-on-background-variant;
-        border-radius: 2px;
-        outline: 1px solid colors.$color-on-background-variant;
+        color: colors.$color-on-background;
+        text-decoration: underline 1.5px;
+        text-underline-offset: 0.25em;
       }
     }
 
     .unselected {
-      color: colors.$color-link;
+      color: colors.$color-on-background-variant;
       text-decoration: none;
-      border-radius: 2px;
-      @include links.interactive-outline($color: null);
+      @include links.interactive-outline;
     }
   }
 </style>
