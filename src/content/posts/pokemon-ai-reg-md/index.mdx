@@ -7,6 +7,8 @@ tags: [{ id: 'pokemon', name: 'ポケモン' }, { id: 'ai', name: 'AI' }]
 ---
 
 import JwAki from '../../../components/JwAki.astro';
+import { Image } from 'astro:assets';
+import rating_1700 from './images/rating-1700.png';
 
 ある日、Xで[自作AIに「世界1位を取れなかったら消す」と言ってポケモン対戦させた結果【ポケモンチャンピオンズ】](https://youtu.be/ZXoP4k9W6vg)というYouTube動画が話題になっているのを見かけました。ポケモン対戦AIは何年か前から気になっていたのですが、「せっかく話題になっているし、自分でも作ってみようかな」と思い立ち、1週間ほど前から開発を始めました[^profile]。
 
@@ -24,7 +26,7 @@ import JwAki from '../../../components/JwAki.astro';
 
 Showdownで勝ったからといって「人間より強い」と大袈裟に主張したいわけではありません。公式のランクマッチや大会にAIで出場するわけにはいかないので、あくまで実力を測るための指標としてShowdownを使っただけです。
 
-![レート1700を記録](./images/rating-1700.png)
+<Image src={rating_1700} alt="レート1700を記録" loading="eager" />
 
 ## この結果に対する正直な評価
 

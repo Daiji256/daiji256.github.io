@@ -26,7 +26,7 @@ import ogp from './images/ogp.png';
 
 [Hugo v0.90.0](https://github.com/gohugoio/hugo/releases/tag/v0.90.0/)から、`images.Text`により画像に文字を合成した画像を生成できるようになりました。これにより、Qiitaとかみたいに画像中にタイトルとかを記述したOGP/Twitter Cardを自動生成できるようになりました。
 
-<Image src={qiita} alt="QiitaのOGP" width="400" densities={[1.5, 2]} />
+<Image src={qiita} alt="QiitaのOGP" width="400" densities={[1.5, 2]} priority />
 
 この記事では最終的に次のような画像が生成されるようにします。
 
@@ -35,6 +35,7 @@ import ogp from './images/ogp.png';
   alt="この記事の方法で生成されるOGP"
   width="400"
   densities={[1.5, 2]}
+  loading="eager"
 />
 
 ## 準備

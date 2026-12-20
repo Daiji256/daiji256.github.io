@@ -13,6 +13,7 @@ tags:
 ---
 
 import JwAki from '../../../components/JwAki.astro';
+import { Image } from 'astro:assets';
 import image1 from './images/image1.svg';
 
 ## はじめに
@@ -23,7 +24,7 @@ import image1 from './images/image1.svg';
 
 LaTeXは下の図の様にTeXファイルの執筆からPDFまで行います。レガシーLaTeX（upLaTeXなど）はDVIファイルを経由してPDFを作成します。それに対しモダンLaTeX（LuaLaTeXなど）は**直接PDFを作成**します。LuaLaTeXは海外でメジャーであるpdfLaTeXに軽量スクリプト言語であるLuaを組み込んだものです。pdfLaTeXの後継として期待されていて、LuaTeX-jaプロジェクトによりupLaTeX以上の自由度で和文組版が可能となっています。LuaLaTeXはUnicodeに対応しています。さらに**フォントの設定が簡単**で、**OpenTypeやTrueTypeフォントを直接扱う**ことができます。
 
-![LaTeXがPDFを作成するまでの流れ](./images/image1.svg)
+<Image src={image1} alt="LaTeXがPDFを作成するまでの流れ" loading="eager" />
 
 ## フォント
 
