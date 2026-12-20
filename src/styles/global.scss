@@ -197,6 +197,10 @@ main {
     font-family: typography.$font-family-mono;
   }
 
+  :not(pre) > code {
+    white-space: nowrap;
+  }
+
   pre {
     border: 1px solid colors.$color-outline;
     border-radius: 2px;

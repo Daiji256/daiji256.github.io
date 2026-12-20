@@ -2,7 +2,7 @@
 title: 'TeXで迷路を自動生成（expl3）'
 description: 'expl3によるプログラミングの練習として、TeXで迷路を自動生成してみます。'
 publishedDate: 2021-12-14T00:00:00+09:00
-updatedDate: 2026-09-13T00:00:00+09:00
+updatedDate: 2026-12-20T00:00:00+09:00
 tags:
   [
     { id: 'tex', name: 'TeX' },
@@ -52,7 +52,7 @@ import JwAki from '../../../components/JwAki.astro';
 
 `\l__atmz_arg_width_int`と<JwAki />`\l__atmz_arg_height_int`はマクロの引数（`#2`、`#3`）に対応するもので、迷路の壁の厚さを0、道の幅を1とした迷路のサイズの値です。
 
-`\l__atmz_maze_prop`に迷路の情報を格納します。`key`には迷路のセル番号とし値を<JwAki />`\c__atmz_wall_int`か<JwAki />`\c__atmz_road_int`とします。セル番号とは、左から`x`列目、迷路の上から`y`行目のセルの場合に`y * \l__atmz_maze_width_int + x`となる値のことです。`\l__atmz_maze_width_int`は<JwAki />`\l__atmz_arg_width_int * 2 + 1 + 2`（`height`も同様）となる値です。[迷路データの生成](#迷路データの生成)の画像を見るとわかりやすいです。
+`\l__atmz_maze_prop`に迷路の情報を格納します。`key`には迷路のセル番号とし値を<JwAki />`\c__atmz_wall_int`か<JwAki />`\c__atmz_road_int`とします。セル番号とは、左から`x`列目、迷路の上から`y`行目のセルの場合に`y * \l__atmz_maze_width_int + x`となる値のことです。`\l__atmz_maze_width_int`は<JwAki />`\l__atmz_arg_width_int`の2倍に3を足した値（`height`も同様）です。[迷路データの生成](#迷路データの生成)の画像を見るとわかりやすいです。
 
 他の変数については後で説明します。
 
@@ -191,7 +191,7 @@ import JwAki from '../../../components/JwAki.astro';
 
 `\l__atmz_rand_int`に対応した向きの2マス先の状態を取得し、壁でないなら（道ならば）`\l__atmz_rand_int`をインクリメントします。この処理にすることで、`\l__atmz_rand_int`が移動できない場合は次の向きに任せることができるからです。また、`\l__atmz_rand_int`の最大値は<JwAki />`\l__atmz_count_tblr_int`となっているため、4までにかならず掘り進めることができます。
 
-掘り進めることができる場合には、1マス先と2マス先のセルを道にします。そして<JwAki />`\l__atmz_now_int`を更新します。また、`\l__atmz_rand_box_seq`に<JwAki />`\fp_eval:n { randint( 0, 262143 ) } * 4096 + \l__atmz_now_int`となる値を追加します。これは掘り進めることができなくなった場合のためのメモになります。具体的には[新しい地点を決める](#新しい地点を決める)で説明します。
+掘り進めることができる場合には、1マス先と2マス先のセルを道にします。そして<JwAki />`\l__atmz_now_int`を更新します。また、`\l__atmz_rand_box_seq`には、0から262143の乱数に4096を掛けて<JwAki />`\l__atmz_now_int`を足した値を追加します。これは掘り進めることができなくなった場合のためのメモになります。具体的には[新しい地点を決める](#新しい地点を決める)で説明します。
 
 ```latex
 \int_compare:nNnF { \l__atmz_count_tblr_int } = { 0 }
@@ -256,7 +256,7 @@ import JwAki from '../../../components/JwAki.astro';
 
 ### 出力
 
-冒頭でも説明したとおり迷路はTikZで描きます。`\begin{tikzpicture}...\end{tikzpicture}`<JwAki />のようなトークンを出力するようにします。
+冒頭でも説明したとおり迷路はTikZで描きます。`\begin{tikzpicture}`<JwAki />から<JwAki />`\end{tikzpicture}`<JwAki />までのトークンを出力するようにします。
 
 `\l__atmz_maze_tl`にトークンを加えていき、最後に<JwAki />`\tl_use:N \l__atmz_maze_tl`します。
 
